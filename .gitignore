@@ -1,0 +1,12 @@
+# env files (keep the examples)
+.env
+.env.*
+!.env.example
+
+# node / rails
+node_modules/
+dist/
+backend/log/*
+backend/tmp/*
+backend/config/master.key
+.DS_Store
