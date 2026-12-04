@@ -1,55 +1,63 @@
 import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  useQuery, useMutation, useQueryClient, keepPreviousData,
+} from "@tanstack/react-query";
 import { DataGrid } from "@mui/x-data-grid";
-import { Box, Button, IconButton, TextField, Typography, Alert } from "@mui/material";
+import { Alert, Box, Button, IconButton, MenuItem, TextField, Typography } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import {
   listEmployees, createEmployee, updateEmployee, deleteEmployee,
 } from "../api/employees";
+import { getMeta } from "../api/meta";
 import EmployeeForm from "../components/EmployeeForm";
 import ConfirmDialog from "../components/ConfirmDialog";
+import useDebouncedValue from "../hooks/useDebouncedValue";
 
 export default function EmployeesPage() {
   const queryClient = useQueryClient();
 
   const [paginationModel, setPaginationModel] = useState({ page: 0, pageSize: 25 });
-  const [search, setSearch] = useState("");
+  const [searchInput, setSearchInput] = useState("");
+  const [country, setCountry] = useState("");
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [toDelete, setToDelete] = useState(null);
   const [serverErrors, setServerErrors] = useState({});
 
+  const search = useDebouncedValue(searchInput, 300);
+  const resetPage = () => setPaginationModel((m) => ({ ...m, page: 0 }));
+
+  const meta = useQuery({ queryKey: ["meta"], queryFn: getMeta });
+
   const { data, isLoading, error } = useQuery({
-    queryKey: ["employees", paginationModel, search],
+    queryKey: ["employees", paginationModel, search, country],
     queryFn: () =>
       listEmployees({
         page: paginationModel.page + 1, // Rails pages start at 1, DataGrid at 0
         perPage: paginationModel.pageSize,
         search,
+        country,
       }),
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 
-  const refresh = () => queryClient.invalidateQueries({ queryKey: ["employees"] });
+  // Employee changes affect the list, the form suggestions and every insight.
+  const refresh = () => queryClient.invalidateQueries();
 
   const saveMutation = useMutation({
     mutationFn: (values) =>
       editing ? updateEmployee(editing.id, values) : createEmployee(values),
-    onSuccess: () => {
-      setFormOpen(false);
-      setServerErrors({});
-      refresh();
-    },
-    onError: (err) => setServerErrors(err.errors || {}),
+    onSuccess: () => { setFormOpen(false); setServerErrors({}); refresh(); },
+    onError: (err) =>
+      setServerErrors(
+        err.status === 422 ? err.errors : { base: ["Could not save. Please try again."] }
+      ),
   });
 
   const deleteMutation = useMutation({
     mutationFn: (id) => deleteEmployee(id),
-    onSuccess: () => {
-      setToDelete(null);
-      refresh();
-    },
+    onSuccess: () => { setToDelete(null); refresh(); },
   });
 
   const openAdd = () => { setEditing(null); setServerErrors({}); setFormOpen(true); };
@@ -57,22 +65,26 @@ export default function EmployeesPage() {
 
   const columns = [
     { field: "full_name", headerName: "Name", flex: 1, minWidth: 160 },
+    { field: "email", headerName: "Email", flex: 1, minWidth: 200 },
     { field: "job_title", headerName: "Job title", flex: 1, minWidth: 150 },
     { field: "department", headerName: "Department", width: 130 },
     { field: "country", headerName: "Country", width: 140 },
     {
-      field: "salary", headerName: "Salary", width: 130,
+      field: "salary", headerName: "Salary", width: 120, type: "number",
       valueFormatter: (value) => Number(value).toLocaleString(),
     },
     { field: "currency", headerName: "Cur.", width: 70 },
+    { field: "employment_type", headerName: "Type", width: 110,
+      valueFormatter: (value) => String(value).replace("_", " ") },
+    { field: "hire_date", headerName: "Hired", width: 110 },
     {
       field: "actions", headerName: "", width: 100, sortable: false,
       renderCell: ({ row }) => (
         <>
-          <IconButton size="small" onClick={() => openEdit(row)} aria-label="edit">
+          <IconButton size="small" aria-label="edit" onClick={() => openEdit(row)}>
             <EditIcon fontSize="small" />
           </IconButton>
-          <IconButton size="small" onClick={() => setToDelete(row)} aria-label="delete">
+          <IconButton size="small" aria-label="delete" onClick={() => setToDelete(row)}>
             <DeleteIcon fontSize="small" />
           </IconButton>
         </>
@@ -87,15 +99,22 @@ export default function EmployeesPage() {
         <Button variant="contained" onClick={openAdd}>Add employee</Button>
       </Box>
 
-      <TextField
-        label="Search by name" size="small" value={search} sx={{ mb: 2 }}
-        onChange={(e) => {
-          setSearch(e.target.value);
-          setPaginationModel((m) => ({ ...m, page: 0 }));
-        }}
-      />
+      <Box sx={{ display: "flex", gap: 2, mb: 2, flexWrap: "wrap" }}>
+        <TextField
+          label="Search by name" size="small" value={searchInput}
+          onChange={(e) => { setSearchInput(e.target.value); resetPage(); }}
+        />
+        <TextField
+          select label="Country" size="small" value={country} sx={{ minWidth: 180 }}
+          onChange={(e) => { setCountry(e.target.value); resetPage(); }}
+        >
+          <MenuItem value="">All countries</MenuItem>
+          {(meta.data?.countries ?? []).map((c) => <MenuItem key={c} value={c}>{c}</MenuItem>)}
+        </TextField>
+      </Box>
 
-      {error && <Alert severity="error" sx={{ mb: 2 }}>Failed to load employees.</Alert>}
+      {error && <Alert severity="error" sx={{ mb: 2 }}>Failed to load employees. Is the API running?</Alert>}
+      {deleteMutation.isError && <Alert severity="error" sx={{ mb: 2 }}>Could not delete the employee.</Alert>}
 
       <DataGrid
         rows={data?.data ?? []}
@@ -113,6 +132,7 @@ export default function EmployeesPage() {
       <EmployeeForm
         open={formOpen}
         employee={editing}
+        meta={meta.data}
         serverErrors={serverErrors}
         saving={saveMutation.isPending}
         onSubmit={(values) => saveMutation.mutate(values)}
