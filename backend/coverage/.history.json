@@ -1,0 +1,88 @@
+{
+  "simplecov_history": {
+    "format_version": 1,
+    "entries": [
+      {
+        "created_at": "2026-12-04T09:25:18Z",
+        "branch": "main",
+        "commit": "64f4e105ede1978f49d01dac6163891f968c166c",
+        "totals": {
+          "line": 90.41
+        },
+        "groups": {
+          "Controllers": {
+            "line": 91.66
+          },
+          "Channels": {
+            "line": 0.0
+          },
+          "Models": {
+            "line": 100.0
+          },
+          "Mailers": {
+            "line": 0.0
+          },
+          "Helpers": {
+            "line": 100.0
+          },
+          "Views": {
+            "line": 100.0
+          },
+          "Jobs": {
+            "line": 0.0
+          },
+          "Libraries": {
+            "line": 100.0
+          },
+          "Ungrouped": {
+            "line": 95.58
+          }
+        },
+        "files": {
+          "app/channels/application_cable/channel.rb": {
+            "line": 0.0
+          },
+          "app/channels/application_cable/connection.rb": {
+            "line": 0.0
+          },
+          "app/controllers/api/meta_controller.rb": {
+            "line": 0.0
+          },
+          "app/controllers/api/v1/employees_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/api/v1/insights_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/api/v1/meta_controller.rb": {
+            "line": 100.0
+          },
+          "app/controllers/application_controller.rb": {
+            "line": 100.0
+          },
+          "app/jobs/application_job.rb": {
+            "line": 0.0
+          },
+          "app/mailers/application_mailer.rb": {
+            "line": 0.0
+          },
+          "app/models/application_record.rb": {
+            "line": 100.0
+          },
+          "app/models/country_catalog.rb": {
+            "line": 100.0
+          },
+          "app/models/employee.rb": {
+            "line": 100.0
+          },
+          "app/services/employee_seeder.rb": {
+            "line": 94.28
+          },
+          "app/services/salary_insights.rb": {
+            "line": 96.96
+          }
+        }
+      }
+    ]
+  }
+}
