@@ -23,3 +23,6 @@ Things you may want to cover:
 
 * ...
 # Salary-Management
+
+Coverage report generated for RSpec to coverage/index.html
+Line coverage: 151 / 167 (90.41%)
