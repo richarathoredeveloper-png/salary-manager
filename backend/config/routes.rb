@@ -7,11 +7,15 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       resources :employees
-      get "insights/countries",           to: "insights#countries"
-      get "insights/job_titles",          to: "insights#job_titles"
-      get "insights/country_summary",     to: "insights#country_summary"
-      get "insights/job_title_average",   to: "insights#job_title_average"
-      get "insights/by_job_title",        to: "insights#by_job_title"
+      get "meta", to: "meta#show"
+      get "insights/countries",         to: "insights#countries"
+      get "insights/overview",          to: "insights#overview"
+      get "insights/job_titles",        to: "insights#job_titles"
+      get "insights/country_summary",   to: "insights#country_summary"
+      get "insights/job_title_average", to: "insights#job_title_average"
+      get "insights/by_job_title",      to: "insights#by_job_title"
+      get "insights/by_department",     to: "insights#by_department"
+      get "insights/salary_bands",      to: "insights#salary_bands"
     end
   end
 
