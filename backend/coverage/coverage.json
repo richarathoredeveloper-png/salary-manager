@@ -8,9 +8,9 @@
       "RSpec"
     ],
     "project_name": "Backend",
-    "timestamp": "2026-12-05T15:37:18.113+05:30",
+    "timestamp": "2026-12-06T18:00:51.412+05:30",
     "root": "/home/richa/Project/salary-manager/backend",
-    "commit": "7c7977b84091732a5726e0fe8dcb1f4fa0c6472f",
+    "commit": "603a867162784a3873f3a1657004029062e94e17",
     "primary_coverage": "line",
     "line_coverage": true,
     "branch_coverage": false,
@@ -19,11 +19,11 @@
   "total": {
     "lines": {
       "covered": 151,
-      "missed": 16,
-      "omitted": 182,
-      "total": 167,
-      "percent": 90.41916167664671,
-      "strength": 144.5688622754491
+      "missed": 11,
+      "omitted": 173,
+      "total": 162,
+      "percent": 93.20987654320987,
+      "strength": 149.03086419753086
     }
   },
   "coverage": {
@@ -64,45 +64,6 @@
       "missed_lines": 2,
       "omitted_lines": 2,
       "total_lines": 2
-    },
-    "app/controllers/api/meta_controller.rb": {
-      "source": [
-        "module Api",
-        "  module V1",
-        "    class MetaController < ApplicationController",
-        "      def show",
-        "        render json: {",
-        "          countries: CountryCatalog.names,",
-        "          employment_types: Employee::EMPLOYMENT_TYPES,",
-        "          job_titles: Employee.distinct.order(:job_title).pluck(:job_title),",
-        "          departments: Employee.where.not(department: nil).distinct.order(:department).pluck(:department)",
-        "        }",
-        "      end",
-        "    end",
-        "  end",
-        "end"
-      ],
-      "lines": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "lines_covered_percent": 0.0,
-      "covered_lines": 0,
-      "missed_lines": 5,
-      "omitted_lines": 9,
-      "total_lines": 5
     },
     "app/controllers/api/v1/employees_controller.rb": {
       "source": [
@@ -884,14 +845,13 @@
     "Controllers": {
       "lines": {
         "covered": 55,
-        "missed": 5,
-        "omitted": 63,
-        "total": 60,
-        "percent": 91.66666666666667,
-        "strength": 1.6666666666666667
+        "missed": 0,
+        "omitted": 54,
+        "total": 55,
+        "percent": 100.0,
+        "strength": 1.8181818181818181
       },
       "files": [
-        "app/controllers/api/meta_controller.rb",
         "app/controllers/api/v1/employees_controller.rb",
         "app/controllers/api/v1/insights_controller.rb",
         "app/controllers/api/v1/meta_controller.rb",
@@ -1135,6 +1095,84 @@
           "line": 0.0
         },
         "app/controllers/api/meta_controller.rb": {
+          "line": 0.0
+        },
+        "app/controllers/api/v1/employees_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/api/v1/insights_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/api/v1/meta_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/jobs/application_job.rb": {
+          "line": 0.0
+        },
+        "app/mailers/application_mailer.rb": {
+          "line": 0.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/country_catalog.rb": {
+          "line": 100.0
+        },
+        "app/models/employee.rb": {
+          "line": 100.0
+        },
+        "app/services/employee_seeder.rb": {
+          "line": 94.28
+        },
+        "app/services/salary_insights.rb": {
+          "line": 96.96
+        }
+      }
+    },
+    {
+      "created_at": "2026-12-06T12:30:51Z",
+      "branch": "main",
+      "commit": "603a867162784a3873f3a1657004029062e94e17",
+      "totals": {
+        "line": 93.2
+      },
+      "groups": {
+        "Controllers": {
+          "line": 100.0
+        },
+        "Channels": {
+          "line": 0.0
+        },
+        "Models": {
+          "line": 100.0
+        },
+        "Mailers": {
+          "line": 0.0
+        },
+        "Helpers": {
+          "line": 100.0
+        },
+        "Views": {
+          "line": 100.0
+        },
+        "Jobs": {
+          "line": 0.0
+        },
+        "Libraries": {
+          "line": 100.0
+        },
+        "Ungrouped": {
+          "line": 95.58
+        }
+      },
+      "files": {
+        "app/channels/application_cable/channel.rb": {
+          "line": 0.0
+        },
+        "app/channels/application_cable/connection.rb": {
           "line": 0.0
         },
         "app/controllers/api/v1/employees_controller.rb": {
