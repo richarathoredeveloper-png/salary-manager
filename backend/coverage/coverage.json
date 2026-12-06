@@ -8,9 +8,9 @@
       "RSpec"
     ],
     "project_name": "Backend",
-    "timestamp": "2026-12-06T18:00:51.412+05:30",
+    "timestamp": "2026-12-06T18:04:17.246+05:30",
     "root": "/home/richa/Project/salary-manager/backend",
-    "commit": "603a867162784a3873f3a1657004029062e94e17",
+    "commit": "61b0a03f2b4d116c417d12bdb2367c0cc7f8c16c",
     "primary_coverage": "line",
     "line_coverage": true,
     "branch_coverage": false,
@@ -1136,6 +1136,84 @@
       "created_at": "2026-12-06T12:30:51Z",
       "branch": "main",
       "commit": "603a867162784a3873f3a1657004029062e94e17",
+      "totals": {
+        "line": 93.2
+      },
+      "groups": {
+        "Controllers": {
+          "line": 100.0
+        },
+        "Channels": {
+          "line": 0.0
+        },
+        "Models": {
+          "line": 100.0
+        },
+        "Mailers": {
+          "line": 0.0
+        },
+        "Helpers": {
+          "line": 100.0
+        },
+        "Views": {
+          "line": 100.0
+        },
+        "Jobs": {
+          "line": 0.0
+        },
+        "Libraries": {
+          "line": 100.0
+        },
+        "Ungrouped": {
+          "line": 95.58
+        }
+      },
+      "files": {
+        "app/channels/application_cable/channel.rb": {
+          "line": 0.0
+        },
+        "app/channels/application_cable/connection.rb": {
+          "line": 0.0
+        },
+        "app/controllers/api/v1/employees_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/api/v1/insights_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/api/v1/meta_controller.rb": {
+          "line": 100.0
+        },
+        "app/controllers/application_controller.rb": {
+          "line": 100.0
+        },
+        "app/jobs/application_job.rb": {
+          "line": 0.0
+        },
+        "app/mailers/application_mailer.rb": {
+          "line": 0.0
+        },
+        "app/models/application_record.rb": {
+          "line": 100.0
+        },
+        "app/models/country_catalog.rb": {
+          "line": 100.0
+        },
+        "app/models/employee.rb": {
+          "line": 100.0
+        },
+        "app/services/employee_seeder.rb": {
+          "line": 94.28
+        },
+        "app/services/salary_insights.rb": {
+          "line": 96.96
+        }
+      }
+    },
+    {
+      "created_at": "2026-12-06T12:34:17Z",
+      "branch": "main",
+      "commit": "61b0a03f2b4d116c417d12bdb2367c0cc7f8c16c",
       "totals": {
         "line": 93.2
       },
